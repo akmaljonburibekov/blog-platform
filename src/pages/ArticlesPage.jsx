@@ -1,4 +1,5 @@
 
+import "./ArticlesPage.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getArticles } from "../services/api";
@@ -62,11 +63,11 @@ const toggleFavorite = (slug) => {
   }
 
   return (
-    <main>
+    <main className="articles-page">
       <h1>Articles</h1>
 
       {articles.map((article) => (
-        <article key={article.slug}>
+        <article className="article-card" key={article.slug}>
           <h2>
             <Link to={`/articles/${article.slug}`}>
               {article.title}

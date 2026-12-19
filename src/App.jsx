@@ -1,3 +1,4 @@
+import HomePage from "./pages/HomePage";
 import ArticlesPage from "./pages/ArticlesPage";
 import ArticlePage from "./pages/ArticlePage";
 import { Route, Routes } from 'react-router-dom'
@@ -22,8 +23,7 @@ useEffect(() => {
     <>
       <Navbar />
       <Routes>
-        <Route path='/' element={<ArticlesPage/>}/>
-        <Route path="/" element={ <ArticlesPage favorites={favorites} setFavorites=  {setFavorites} />}/>
+        <Route path="/" element={<HomePage />} />
         <Route path="/articles" element={ <ArticlesPage favorites={favorites} setFavorites={setFavorites} />}/>
         <Route path='/articles/:slug' element={<ArticlePage/>}/>
         <Route path="/favorites" element={ <FavoritesPage favorites={favorites} setFavorites={setFavorites} />}/>

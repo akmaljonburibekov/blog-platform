@@ -1,16 +1,20 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import "./Navbar.css";
 
 function Navbar() {
   return (
-    <nav>
-      {/* Bosh sahifaga o'tish */}
-      <Link to="/">Home</Link>
+    <nav className="navbar">
+      {/* Sayt logotipi */}
+      <NavLink to="/" className="navbar-logo">
+        BlogSpace.
+      </NavLink>
 
-      {/* Barcha maqolalar sahifasi */}
-      <Link to="/articles">Articles</Link>
-
-      {/* Sevimli maqolalar sahifasi */}
-      <Link to="/favorites">Favorites</Link>
+      {/* Navigatsiya havolalari */}
+      <div className="navbar-links">
+        <NavLink to="/" end >Home</NavLink>
+        <NavLink to="/articles">Articles</NavLink>
+        <NavLink to="/favorites">♡ Favorites</NavLink>
+      </div>
     </nav>
   );
 }

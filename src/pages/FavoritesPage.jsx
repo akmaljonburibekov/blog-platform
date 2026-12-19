@@ -1,4 +1,4 @@
-// Barcha maqolalarni API orqali olish funksiyasi
+import "./Favorites.css";
 import { getArticles } from "../services/api";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -38,7 +38,7 @@ useEffect(() => {
 }, [favorites]);
 
 return (
-  <main>
+  <main className="favorites-page">
     <h1>My Favorite Articles</h1>
     {loading && <p>Loading favorites...</p>}
     {!loading && favoriteArticles.length === 0 && (
@@ -46,7 +46,7 @@ return (
     )}
 
     {favoriteArticles.map((article) => (
-      <article key={article.slug}>
+      <article className="favorite-card" key={article.slug}>
       <button onClick={() => removeFavorite(article.slug)}>
         ♥ Remove from Favorites
       </button>

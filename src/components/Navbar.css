@@ -1,0 +1,62 @@
+/* Navbar umumiy ko'rinishi */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+  background-color: #1e3a5f;
+}
+
+/* Sayt logotipi */
+.navbar-logo {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Navigatsiya havolalari */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Har bir havolaning ko'rinishi */
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+/* Sichqoncha olib borilgandagi rang */
+.navbar-links a:hover {
+  color: #60a5fa;
+}
+
+
+/* Mobil ekranlar uchun */
+@media (max-width: 600px) {
+  /* Navbar elementlarini vertikal joylashtiramiz */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px 5%;
+  }
+
+  /* Havolalarni markazga joylashtiramiz */
+  .navbar-links {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Hozir ochilgan sahifaning havolasi */
+.navbar-links a.active {
+  color: #60a5fa;
+  font-weight: 700;
+  border-bottom: 2px solid #60a5fa;
+  padding-bottom: 5px;
+}
