@@ -1,0 +1,14 @@
+.author-info {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.author-info img.author-image {
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
