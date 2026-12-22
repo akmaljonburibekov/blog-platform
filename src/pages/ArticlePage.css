@@ -1,0 +1,240 @@
+
+/* Maqola sahifasining umumiy ko'rinishi */
+.article-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+/* Orqaga qaytish havolasi */
+.back-link {
+  display: inline-block;
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Maqola kartasi */
+.article-details {
+  background: #fff;
+  padding: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Maqola sarlavhasi */
+.article-header {
+  margin-bottom: 30px;
+}
+
+.article-header h1 {
+  color: #172033;
+  font-size: 34px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.article-header p {
+  color: #777;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Muallif ma'lumotlari */
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 30px;
+}
+
+.author-image {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  display: block;
+  color: #172033;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.author-label {
+  color: #999;
+  font-size: 13px;
+}
+
+/* Maqola matni */
+.article-body {
+  color: #444;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+/* Maqola pastki qismi */
+.article-footer {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.article-favorites {
+  color: #e11d48;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Taglar */
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.article-tag {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.author-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.article-favorites {
+  border: none;
+  background: #fff1f2;
+  color: #e11d48;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.article-favorites:hover {
+  background: #ffe4e6;
+}
+
+
+/* Comments bo'limi */
+.comments-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.comments-section h2 {
+  color: #172033;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.comment-form button {
+  align-self: flex-start;
+  padding: 11px 20px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.comment-form button:hover {
+  background: #3730a3;
+}
+
+.comments-list {
+  margin-top: 25px;
+}
+
+.comment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.comment-card p {
+  color: #444;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.comment-card button {
+  border: none;
+  background: transparent;
+  color: #e11d48;
+  cursor: pointer;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+
+/* Telefon ekranlari */
+@media (max-width: 600px) {
+  .article-details {
+    padding: 22px;
+  }
+
+  .article-header h1 {
+    font-size: 26px;
+  }
+
+  .article-body {
+    font-size: 15px;
+  }
+}

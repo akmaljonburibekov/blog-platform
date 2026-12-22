@@ -1,13 +1,67 @@
+import "./ArticlePage.css";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getArticle } from "../services/api";
 
-function ArticlePage() {
+function ArticlePage({ favorites, setFavorites }) {
   const { slug } = useParams();
 
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [imageError, setImageError] = useState(false);
+
+  // Izoh yozish uchun state
+const [commentText, setCommentText] = useState("");
+
+// Barcha izohlarni localStorage'dan yuklash
+const [comments, setComments] = useState(() => {
+  const savedComments = localStorage.getItem("comments");
+  return savedComments ? JSON.parse(savedComments) : {};
+});
+
+  // Maqolani Favorites ro'yxatiga qo'shish yoki o'chirish
+const toggleFavorite = (slug) => {
+  setFavorites((prevFavorites) => {
+    if (prevFavorites.includes(slug)) {
+      return prevFavorites.filter((item) => item !== slug);
+    }
+
+    return [...prevFavorites, slug];
+  });
+};
+
+// Yangi izoh qo'shish
+const addComment = (e) => {
+  e.preventDefault();
+
+  if (!commentText.trim()) return;
+
+  const newComment = {
+    id: Date.now(),
+    text: commentText.trim(),
+  };
+
+  setComments((prevComments) => ({
+    ...prevComments,
+    [article.slug]: [
+      ...(prevComments[article.slug] || []),
+      newComment,
+    ],
+  }));
+
+  setCommentText("");
+};
+
+// Izohni o'chirish
+const deleteComment = (commentId) => {
+  setComments((prevComments) => ({
+    ...prevComments,
+    [article.slug]: prevComments[article.slug].filter(
+      (comment) => comment.id !== commentId
+    ),
+  }));
+};
 
   useEffect(() => {
     async function fetchArticle() {
@@ -28,6 +82,11 @@ function ArticlePage() {
     fetchArticle();
   }, [slug]);
 
+    // Izohlar o'zgarganda localStorage'ga saqlash
+  useEffect(() => {
+    localStorage.setItem("comments", JSON.stringify(comments));
+  }, [comments]);
+
   if (loading) {
     return <p>Loading article...</p>;
   }
@@ -36,38 +95,99 @@ function ArticlePage() {
     return <p>Error: {error}</p>;
   }
 
-  return (
-    <main>
-      <Link to="/articles">Back to articles</Link>
+
   
-      <article>
+return (
+  <main className="article-page">
+    <Link className="back-link" to="/articles">
+      ← Back to articles
+    </Link>
+
+    <article className="article-details">
+      <header className="article-header">
         <h1>{article.title}</h1>
-  
         <p>{article.description}</p>
-  
-        <div className="author-info">
+      </header>
+
+      <div className="author-info">
+        
+      {!imageError && article.author.image ? (
         <img
           className="author-image"
           src={article.author.image}
           alt={article.author.username}
-          width="50"
+          onError={() => setImageError(true)}
         />
+      ) : (
+        <div className="author-avatar">
+          {article.author.username.charAt(0).toUpperCase()}
+        </div>
+      )}
 
-        <span>{article.author.username}</span>
-      </div>
-  
-        <p>{article.body}</p>
-  
-        <p>Favorites: ♥ {article.favoritesCount}</p>
-  
+
         <div>
+          <span className="author-name">
+            {article.author.username}
+          </span>
+          <span className="author-label">Article author</span>
+        </div>
+      </div>
+
+      <div className="article-body">
+        <p>{article.body}</p>
+      </div>
+
+      <div className="article-footer">
+      <button
+        className="article-favorites"
+        onClick={() => toggleFavorite(article.slug)}
+      >
+        {favorites.includes(article.slug) ? "♥" : "♡"}
+        {" "}
+        {favorites.includes(article.slug) ? "Saved" : "Add to Favorites"}
+      </button>
+
+        <div className="article-tags">
           {article.tagList.map((tag) => (
-            <span key={tag}>{tag} </span>
+            <span className="article-tag" key={tag}>
+              #{tag}
+            </span>
           ))}
         </div>
-      </article>
-    </main>
-  );
+      </div>
+
+
+{/* Comments bo'limi */}
+<section className="comments-section">
+  <h2>Comments ({(comments[article.slug] || []).length})</h2>
+
+  <form onSubmit={addComment} className="comment-form">
+    <textarea
+      placeholder="Write your comment..."
+      value={commentText}
+      onChange={(e) => setCommentText(e.target.value)}
+    />
+
+    <button type="submit">Post Comment</button>
+  </form>
+
+  <div className="comments-list">
+    {(comments[article.slug] || []).map((comment) => (
+      <div className="comment-card" key={comment.id}>
+        <p>{comment.text}</p>
+
+        <button onClick={() => deleteComment(comment.id)}>
+          Delete
+        </button>
+      </div>
+    ))}
+  </div>
+</section>
+
+    </article>
+  </main>
+);
+
 }
 
 export default ArticlePage;

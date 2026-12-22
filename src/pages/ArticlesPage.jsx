@@ -97,44 +97,66 @@ const paginatedArticles = filteredArticles.slice(
   startIndex + limit
 );
 
-  return (
-    <main className="articles-page">
-      <h1>Articles</h1>
+  
+return (
+  <main className="articles-page">
+    <div className="articles-header">
+      <h1>Explore Articles</h1>
+      <p>Discover interesting stories and ideas.</p>
+    </div>
 
+    <div className="search-wrapper">
       <input
         className="search-input"
         type="text"
-        placeholder="🔍 Search articles..."
+        placeholder="Search articles..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
+    </div>
 
-     {filteredArticles.length > 0 ? (
-       paginatedArticles.map((article) => (
-        <article className="article-card" key={article.slug}>
-          <h2>
-            <Link to={`/articles/${article.slug}`}>
-              {article.title}
+    {filteredArticles.length > 0 ? (
+      <div className="articles-grid">
+        {paginatedArticles.map((article) => (
+          <article className="article-card" key={article.slug}>
+            <div className="article-card-header">
+              <span className="article-author">
+                By {article.author.username}
+              </span>
+
+              <button
+                className="favorite-button"
+                onClick={() => toggleFavorite(article.slug)}
+              >
+                {favorites.includes(article.slug) ? "♥" : "♡"}
+                <span>{article.favoritesCount}</span>
+              </button>
+            </div>
+
+            <h2>
+              <Link to={`/articles/${article.slug}`}>
+                {article.title}
+              </Link>
+            </h2>
+
+            <p className="article-description">
+              {article.description}
+            </p>
+
+            <Link
+              className="read-more"
+              to={`/articles/${article.slug}`}
+            >
+              Read more →
             </Link>
-          </h2>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p className="no-articles">No articles found.</p>
+    )}
 
-          <p>{article.description}</p>
-
-          <p>Author: {article.author.username}</p>
-
-          <button onClick={() => toggleFavorite(article.slug)}>
-          {/* Maqola Favorites ro'yxatida borligini tekshiramiz */}
-          {favorites.includes(article.slug) ? "♥" : "♡"}
-
-          {/* Maqolaning Favorites sonini ko'rsatamiz */}
-          {article.favoritesCount}
-        </button>
-        </article>
-      ))
-     ) : (
-      <p>No articles found.</p>
-     )}
-
+    {totalPages > 0 && (
       <div className="pagination">
         <button
           className="pagination-button"
@@ -156,8 +178,9 @@ const paginatedArticles = filteredArticles.slice(
           Next
         </button>
       </div>
-    </main>
-  );
+    )}
+  </main>
+);
 }
 
 export default ArticlesPage;

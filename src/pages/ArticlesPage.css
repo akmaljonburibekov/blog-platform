@@ -1,4 +1,5 @@
-/* Articles sahifasining umumiy ko'rinishi */
+
+/* Sahifaning umumiy ko'rinishi */
 .articles-page {
   max-width: 1100px;
   margin: 40px auto;
@@ -6,168 +7,186 @@
 }
 
 /* Sahifa sarlavhasi */
-.articles-page h1 {
-  color: #172033;
-  font-size: 36px;
-  margin-bottom: 30px;
+.articles-header {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-/* Har bir maqola kartasi */
+.articles-header h1 {
+  color: #172033;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.articles-header p {
+  color: #777;
+  font-size: 16px;
+}
+
+/* Search maydoni */
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 550px;
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Maqolalar joylashuvi */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* Maqola kartasi */
 .article-card {
-  background-color: white;
-  padding: 25px;
-  margin-bottom: 20px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  padding: 25px;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* Sichqoncha olib borilganda */
 .article-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Muallif va Favorites */
+.article-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.article-author {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Favorites tugmasi */
+.favorite-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: #f3f4f6;
+  color: #e11d48;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.favorite-button:hover {
+  background: #ffe4e6;
 }
 
 /* Maqola sarlavhasi */
 .article-card h2 {
+  font-size: 21px;
+  line-height: 1.4;
   margin-bottom: 12px;
-  font-size: 22px;
 }
 
 .article-card h2 a {
-  color: #1e3a5f;
+  color: #172033;
   text-decoration: none;
 }
 
 .article-card h2 a:hover {
-  color: #3b82f6;
+  color: #4f46e5;
 }
 
 /* Maqola tavsifi */
-.article-card p {
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-/* Favorites tugmasi */
-.article-card button {
-  padding: 9px 16px;
-  border: none;
-  border-radius: 7px;
-  background-color: #eff6ff;
-  color: #2563eb;
-  cursor: pointer;
+.article-description {
+  color: #666;
   font-size: 15px;
-  transition: 0.3s;
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
-/* Pagination joylashuvi */
+/* Read more */
+.read-more {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+/* Maqola topilmaganda */
+.no-articles {
+  text-align: center;
+  color: #777;
+  padding: 40px 0;
+}
+
+/* Pagination */
 .pagination {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 20px;
-  margin: 35px 0;
+  margin: 40px 0;
 }
 
-/* Pagination tugmalari */
 .pagination-button {
   padding: 10px 20px;
   border: none;
   border-radius: 8px;
-  background-color: #1e3a5f;
+  background: #4f46e5;
   color: white;
-  font-size: 15px;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-/* Sichqoncha olib borilganda */
 .pagination-button:hover:not(:disabled) {
-  background-color: #3b82f6;
+  background: #3730a3;
 }
 
-/* Tugma faol bo'lmaganda */
 .pagination-button:disabled {
-  background-color: #cbd5e1;
+  background: #ccc;
   cursor: not-allowed;
 }
 
-/* Sahifa raqami */
 .pagination-info {
-  color: #172033;
-  font-weight: 600;
-  font-size: 15px;
+  color: #555;
 }
 
-.article-card button:hover {
-  background-color: #dbeafe;
-}
-
-/* Search input dizayni */
-.search-input {
-  width: 100%;
-  max-width: 500px;
-  padding: 14px 18px;
-  margin-bottom: 25px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  outline: none;
-  font-size: 16px;
-  transition: 0.3s;
-  box-sizing: border-box;
-}
-
-/* Input tanlanganda */
-.search-input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-}
-
-/* Placeholder */
-.search-input::placeholder {
-  color: #94a3b8;
-}
-
-/* Mobil ekran */
-@media (max-width: 600px) {
-  .search-input {
-    max-width: 100%;
-    font-size: 14px;
-  }
-}
-
-
-/* Mobil ekranlar uchun */
-@media (max-width: 600px) {
-  .articles-page {
-    margin: 25px auto;
-    padding: 0 15px;
+/* Telefon ekranlari uchun */
+@media (max-width: 700px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
   }
 
-  .articles-page h1 {
+  .articles-header h1 {
     font-size: 28px;
   }
 
-  .article-card {
-    padding: 18px;
+  .pagination {
+    gap: 10px;
   }
 
-  .article-card h2 {
-    font-size: 19px;
+  .pagination-button {
+    padding: 9px 12px;
   }
-}
-
-.pagination {
-  gap: 10px;
-}
-
-.pagination-button {
-  padding: 9px 13px;
-  font-size: 13px;
-}
-
-.pagination-info {
-  font-size: 13px;
 }
