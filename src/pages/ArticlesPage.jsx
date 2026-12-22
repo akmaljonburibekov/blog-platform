@@ -2,7 +2,7 @@
 import "./ArticlesPage.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getArticles } from "../services/api";
+import { getArticles, getAllArticles } from "../services/api";
 
 // App.jsx dan Favorites ma'lumotlarini qabul qilamiz
 function ArticlesPage({ favorites, setFavorites }) {
@@ -13,8 +13,11 @@ function ArticlesPage({ favorites, setFavorites }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [articlesCount, setArticlesCount] = useState(0);
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [allArticles, setAllArticles] = useState([]);
+
   const limit = 10;
-  const totalPages = Math.ceil(articlesCount / limit);
+
 
   // Maqolani Favorites ro'yxatiga qo'shish yoki undan o'chirish
 const toggleFavorite = (slug) => {
@@ -54,6 +57,24 @@ const toggleFavorite = (slug) => {
   }, [currentPage]);
 
 
+  useEffect(() => {
+    async function fetchAllArticles() {
+      try {
+        const data = await getAllArticles();
+        setAllArticles(data);
+      } catch (error) {
+        console.error("Barcha maqolalarni yuklashda xatolik:", error);
+      }
+    }
+  
+    fetchAllArticles();
+  }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm]);
+
+
   if (loading) {
     return <p>Loading articles...</p>;
   }
@@ -62,11 +83,34 @@ const toggleFavorite = (slug) => {
     return <p>Error: {error}</p>;
   }
 
+      // Maqolalarni qidiruv matni bo'yicha filtrlash
+    const filteredArticles = allArticles.filter((article) =>
+  article.title.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+const totalPages = Math.ceil(filteredArticles.length / limit);
+
+const startIndex = (currentPage - 1) * limit;
+
+const paginatedArticles = filteredArticles.slice(
+  startIndex,
+  startIndex + limit
+);
+
   return (
     <main className="articles-page">
       <h1>Articles</h1>
 
-      {articles.map((article) => (
+      <input
+        className="search-input"
+        type="text"
+        placeholder="🔍 Search articles..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+
+     {filteredArticles.length > 0 ? (
+       paginatedArticles.map((article) => (
         <article className="article-card" key={article.slug}>
           <h2>
             <Link to={`/articles/${article.slug}`}>
@@ -86,21 +130,26 @@ const toggleFavorite = (slug) => {
           {article.favoritesCount}
         </button>
         </article>
-      ))}
+      ))
+     ) : (
+      <p>No articles found.</p>
+     )}
 
-      <div>
+      <div className="pagination">
         <button
+          className="pagination-button"
           disabled={currentPage === 1}
           onClick={() => setCurrentPage(currentPage - 1)}
         >
           Previous
         </button>
 
-        <span>
+        <span className="pagination-info">
           Page {currentPage} of {totalPages}
         </span>
 
         <button
+          className="pagination-button"
           disabled={currentPage === totalPages}
           onClick={() => setCurrentPage(currentPage + 1)}
         >

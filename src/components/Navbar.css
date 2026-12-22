@@ -35,6 +35,22 @@
   color: #60a5fa;
 }
 
+/* Favorites soni uchun doiracha */
+.favorites-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 
 /* Mobil ekranlar uchun */
 @media (max-width: 600px) {

@@ -24,3 +24,21 @@ export async function getArticle(slug) {
 
   return data;
 }
+
+// Barcha maqolalarni yuklash
+export async function getAllArticles() {
+  const limit = 100;
+  let offset = 0;
+  let allArticles = [];
+  let totalCount = 0;
+
+  do {
+    const data = await getArticles(limit, offset);
+
+    allArticles = [...allArticles, ...data.articles];
+    totalCount = data.articlesCount;
+    offset += limit;
+  } while (offset < totalCount);
+
+  return allArticles;
+}

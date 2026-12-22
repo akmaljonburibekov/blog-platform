@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ favorites }) {
   return (
     <nav className="navbar">
       {/* Sayt logotipi */}
@@ -13,7 +13,10 @@ function Navbar() {
       <div className="navbar-links">
         <NavLink to="/" end >Home</NavLink>
         <NavLink to="/articles">Articles</NavLink>
-        <NavLink to="/favorites">♡ Favorites</NavLink>
+        <NavLink to="/favorites">
+          ♡ Favorites
+          <span className="favorites-count">{favorites.length}</span>
+        </NavLink>
       </div>
     </nav>
   );
