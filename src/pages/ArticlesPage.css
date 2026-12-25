@@ -172,6 +172,64 @@
   color: #555;
 }
 
+/* Markdown maqola matni */
+.article-body {
+  color: #374151;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-top: 30px;
+}
+
+/* Sarlavhalar */
+.article-body h1,
+.article-body h2,
+.article-body h3 {
+  color: #172033;
+  margin: 28px 0 15px;
+  line-height: 1.4;
+}
+
+/* Oddiy matn */
+.article-body p {
+  margin-bottom: 18px;
+}
+
+/* Ro'yxatlar */
+.article-body ul,
+.article-body ol {
+  padding-left: 28px;
+  margin-bottom: 20px;
+}
+
+/* Havolalar */
+.article-body a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.article-body a:hover {
+  text-decoration: underline;
+}
+
+/* Qalin matn */
+.article-body strong {
+  color: #172033;
+}
+
+/* Kod bloklari */
+.article-body pre {
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.article-body code {
+  background: #f1f5f9;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
 /* Telefon ekranlari uchun */
 @media (max-width: 700px) {
   .articles-grid {

@@ -2,6 +2,7 @@ import "./ArticlePage.css";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getArticle } from "../services/api";
+import ReactMarkdown from "react-markdown";
 
 function ArticlePage({ favorites, setFavorites }) {
   const { slug } = useParams();
@@ -11,14 +12,17 @@ function ArticlePage({ favorites, setFavorites }) {
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState(false);
 
-  // Izoh yozish uchun state
-const [commentText, setCommentText] = useState("");
+  // Izoh muallifining ismi
+  const [authorName, setAuthorName] = useState("");
 
-// Barcha izohlarni localStorage'dan yuklash
-const [comments, setComments] = useState(() => {
-  const savedComments = localStorage.getItem("comments");
-  return savedComments ? JSON.parse(savedComments) : {};
-});
+  // Izoh yozish uchun state
+  const [commentText, setCommentText] = useState("");
+
+  // Barcha izohlarni localStorage'dan yuklash
+  const [comments, setComments] = useState(() => {
+    const savedComments = localStorage.getItem("comments");
+    return savedComments ? JSON.parse(savedComments) : {};
+  });
 
   // Maqolani Favorites ro'yxatiga qo'shish yoki o'chirish
 const toggleFavorite = (slug) => {
@@ -37,9 +41,11 @@ const addComment = (e) => {
 
   if (!commentText.trim()) return;
 
+  // Yangi izoh ma'lumotlari
   const newComment = {
     id: Date.now(),
     text: commentText.trim(),
+    author: authorName.trim() || "Guest",
   };
 
   setComments((prevComments) => ({
@@ -57,7 +63,7 @@ const addComment = (e) => {
 const deleteComment = (commentId) => {
   setComments((prevComments) => ({
     ...prevComments,
-    [article.slug]: prevComments[article.slug].filter(
+    [article.slug]: (prevComments[article.slug] || []).filter(
       (comment) => comment.id !== commentId
     ),
   }));
@@ -134,7 +140,9 @@ return (
       </div>
 
       <div className="article-body">
-        <p>{article.body}</p>
+        <ReactMarkdown>
+          {article.body}
+        </ReactMarkdown>
       </div>
 
       <div className="article-footer">
@@ -162,6 +170,12 @@ return (
   <h2>Comments ({(comments[article.slug] || []).length})</h2>
 
   <form onSubmit={addComment} className="comment-form">
+  <input
+    type="text"
+    placeholder="Your name..."
+    value={authorName}
+    onChange={(e) => setAuthorName(e.target.value)}
+  />
     <textarea
       placeholder="Write your comment..."
       value={commentText}
@@ -174,12 +188,20 @@ return (
   <div className="comments-list">
     {(comments[article.slug] || []).map((comment) => (
       <div className="comment-card" key={comment.id}>
-        <p>{comment.text}</p>
-
-        <button onClick={() => deleteComment(comment.id)}>
-          Delete
-        </button>
+      <div className="comment-author">
+      <div className="comment-avatar">
+        {(comment.author || "Guest").charAt(0).toUpperCase()}
       </div>
+      <strong>{comment.author || "Guest"}</strong>
+      </div>
+    
+      <p>{comment.text}</p>
+    
+
+      <button onClick={() => deleteComment(comment.id)}>
+        Delete
+      </button>
+    </div>
     ))}
   </div>
 </section>

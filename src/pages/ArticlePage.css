@@ -223,6 +223,126 @@
   flex-shrink: 0;
 }
 
+/* Izohlar matni */
+.comment-card p {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Izohlar sarlavhasi */
+.comments-section h2 {
+  color: #172033;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Izoh kartasi */
+.comment-card {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.comment-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Izohlar bo‘limi sarlavhasi */
+.comments-section h2 {
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #172033;
+  letter-spacing: 0.5px;
+}
+
+/* Izoh matni */
+.comment-card p {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #374151;
+}
+
+/* O'chirish tugmasi */
+.comment-card button {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Izoh yozish maydonidagi shrift */
+.comment-form textarea {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #374151;
+}
+
+/* Placeholder — maydondagi yo'naltiruvchi matn */
+.comment-form textarea::placeholder {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* Izoh muallifi */
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Muallif avatari */
+.comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Muallif ismi */
+.comment-author strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.comment-form input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.comment-form input:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.comment-form input::placeholder {
+  color: #9ca3af;
+}
 
 /* Telefon ekranlari */
 @media (max-width: 600px) {

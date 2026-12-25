@@ -1,5 +1,5 @@
 import "./Favorites.css";
-import { getArticles } from "../services/api";
+import { getArticle } from "../services/api";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -22,16 +22,26 @@ const removeFavorite = (slug) => {
 useEffect(() => {
   async function fetchFavoriteArticles() {
     try {
-      const data = await getArticles(100, 0);
-      const filteredArticles = data.articles.filter((article) =>
-        favorites.includes(article.slug)
+      setLoading(true);
+
+      // Har bir sevimli maqolani slug orqali serverdan olamiz
+      const data = await Promise.all(
+        favorites.map((slug) => getArticle(slug))
       );
-      setFavoriteArticles(filteredArticles);
+
+      // API qaytargan maqolalarni state'ga saqlaymiz
+      setFavoriteArticles(data.map((item) => item.article));
     } catch (error) {
       console.error("Maqolalarni yuklashda xatolik:", error);
     } finally {
       setLoading(false);
     }
+  }
+
+  if (favorites.length === 0) {
+    setFavoriteArticles([]);
+    setLoading(false);
+    return;
   }
 
   fetchFavoriteArticles();

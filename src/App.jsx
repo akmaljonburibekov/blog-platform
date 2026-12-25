@@ -25,7 +25,7 @@ useEffect(() => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/articles" element={ <ArticlesPage favorites={favorites} setFavorites={setFavorites} />}/>
-        <Route path="/articles/:slug"element={ <ArticlePage favorites={favorites} setFavorites={setFavorites}/>}/>
+        <Route path="/articles/:slug" element={ <ArticlePage favorites={favorites} setFavorites={setFavorites}/>}/>
         <Route path="/favorites" element={ <FavoritesPage favorites={favorites} setFavorites={setFavorites} />}/>
       </Routes>
     </>

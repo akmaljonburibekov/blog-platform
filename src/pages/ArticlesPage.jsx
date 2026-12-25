@@ -2,7 +2,7 @@
 import "./ArticlesPage.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getArticles, getAllArticles } from "../services/api";
+import { getArticles } from "../services/api";
 
 // App.jsx dan Favorites ma'lumotlarini qabul qilamiz
 function ArticlesPage({ favorites, setFavorites }) {
@@ -14,7 +14,6 @@ function ArticlesPage({ favorites, setFavorites }) {
   const [articlesCount, setArticlesCount] = useState(0);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [allArticles, setAllArticles] = useState([]);
 
   const limit = 10;
 
@@ -22,53 +21,38 @@ function ArticlesPage({ favorites, setFavorites }) {
   // Maqolani Favorites ro'yxatiga qo'shish yoki undan o'chirish
 const toggleFavorite = (slug) => {
   setFavorites((prevFavorites) => {
-
-    // Agar maqola ro'yxatda mavjud bo'lsa, uni o'chiramiz
     if (prevFavorites.includes(slug)) {
       return prevFavorites.filter((item) => item !== slug);
     }
-
-    // Agar mavjud bo'lmasa, ro'yxatga qo'shamiz
     return [...prevFavorites, slug];
   });
 };
 
-  useEffect(() => {
-    async function fetchArticles() {
-      try {
-        setLoading(true);
-        setError("");
 
-        const data = await getArticles(
-          limit,
-          (currentPage - 1) * limit
-        );
+useEffect(() => {
+  async function fetchArticles() {
+    try {
+      setLoading(true);
+      setError("");
 
-        setArticles(data.articles);
-        setArticlesCount(data.articlesCount);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
+      // Serverdan 10 ta maqola olamiz
+      const data = await getArticles(
+        limit,
+        (currentPage - 1) * limit
+      );
+
+      setArticles(data.articles);
+      setArticlesCount(data.articlesCount);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
     }
+  }
 
-    fetchArticles();
-  }, [currentPage]);
+  fetchArticles();
+}, [currentPage]);
 
-
-  useEffect(() => {
-    async function fetchAllArticles() {
-      try {
-        const data = await getAllArticles();
-        setAllArticles(data);
-      } catch (error) {
-        console.error("Barcha maqolalarni yuklashda xatolik:", error);
-      }
-    }
-  
-    fetchAllArticles();
-  }, []);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -83,19 +67,8 @@ const toggleFavorite = (slug) => {
     return <p>Error: {error}</p>;
   }
 
-      // Maqolalarni qidiruv matni bo'yicha filtrlash
-    const filteredArticles = allArticles.filter((article) =>
-  article.title.toLowerCase().includes(searchTerm.toLowerCase())
-);
-
-const totalPages = Math.ceil(filteredArticles.length / limit);
-
-const startIndex = (currentPage - 1) * limit;
-
-const paginatedArticles = filteredArticles.slice(
-  startIndex,
-  startIndex + limit
-);
+    // Serverdan kelgan maqolalar
+const totalPages = Math.ceil(articlesCount / limit);
 
   
 return (
@@ -115,9 +88,9 @@ return (
       />
     </div>
 
-    {filteredArticles.length > 0 ? (
+    {articles.length > 0 ? (
       <div className="articles-grid">
-        {paginatedArticles.map((article) => (
+        {articles.map((article) => (
           <article className="article-card" key={article.slug}>
             <div className="article-card-header">
               <span className="article-author">
