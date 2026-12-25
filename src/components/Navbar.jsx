@@ -14,7 +14,7 @@ function Navbar({ favorites }) {
         <NavLink to="/" end >Home</NavLink>
         <NavLink to="/articles">Articles</NavLink>
         <NavLink to="/favorites">
-          ♡ Favorites
+          <span className="navbar-link-text">♡ Favorites</span>
           <span className="favorites-count">{favorites.length}</span>
         </NavLink>
       </div>

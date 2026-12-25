@@ -50,7 +50,11 @@ useEffect(() => {
 return (
   <main className="favorites-page">
     <h1>My Favorite Articles</h1>
-    {loading && <p>Loading favorites...</p>}
+    {loading && (
+      <p className="articles-loading">
+        Loading favorite articles...
+      </p>
+    )}
     {!loading && favoriteArticles.length === 0 && (
       <p>You haven't added any favorite articles yet.</p>
     )}

@@ -12,3 +12,14 @@
   object-fit: cover;
   flex-shrink: 0;
 }
+
+/* Barcha sahifalar uchun umumiy loader */
+.articles-loading {
+  text-align: center;
+  color: #4f46e5;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 80px auto;
+  letter-spacing: 0.5px;
+}

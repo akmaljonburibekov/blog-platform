@@ -17,6 +17,11 @@ function ArticlesPage({ favorites, setFavorites }) {
 
   const limit = 10;
 
+  // Maqolalarni qidiruv bo'yicha filtrlash
+  const filteredArticles = articles.filter((article) =>
+  article.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
 
   // Maqolani Favorites ro'yxatiga qo'shish yoki undan o'chirish
 const toggleFavorite = (slug) => {
@@ -60,11 +65,15 @@ useEffect(() => {
 
 
   if (loading) {
-    return <p>Loading articles...</p>;
+    return (
+      <p className="articles-loading">
+        Loading articles...
+      </p>
+    );
   }
 
   if (error) {
-    return <p>Error: {error}</p>;
+    return <p className="articles-error">Error: {error}</p>;
   }
 
     // Serverdan kelgan maqolalar
@@ -90,7 +99,7 @@ return (
 
     {articles.length > 0 ? (
       <div className="articles-grid">
-        {articles.map((article) => (
+        {filteredArticles.map((article) => (
           <article className="article-card" key={article.slug}>
             <div className="article-card-header">
               <span className="article-author">

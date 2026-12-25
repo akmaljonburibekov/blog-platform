@@ -57,6 +57,7 @@ const addComment = (e) => {
   }));
 
   setCommentText("");
+  setAuthorName("");
 };
 
 // Izohni o'chirish
@@ -94,7 +95,7 @@ const deleteComment = (commentId) => {
   }, [comments]);
 
   if (loading) {
-    return <p>Loading article...</p>;
+    return <p className="articles-loading">Loading article...</p>;
   }
   
   if (error) {

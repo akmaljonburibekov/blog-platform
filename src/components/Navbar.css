@@ -10,6 +10,7 @@
 /* Sayt logotipi */
 .navbar-logo {
   color: white;
+  font-family: Arial, sans-serif;
   font-size: 24px;
   font-weight: 700;
   text-decoration: none;
@@ -26,13 +27,28 @@
 .navbar-links a {
   color: white;
   text-decoration: none;
+  font-family: Arial, sans-serif;
   font-size: 16px;
-  transition: color 0.3s;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease;
 }
 
 /* Sichqoncha olib borilgandagi rang */
 .navbar-links a:hover {
   color: #60a5fa;
+}
+
+/* Faol havola */
+.navbar-links a.active {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+/* Chiziq faqat matn ostida bo'ladi */
+.navbar-links a.active .navbar-link-text {
+  border-bottom: 2px solid #93c5fd;
+  padding-bottom: 6px;
 }
 
 /* Favorites soni uchun doiracha */
@@ -67,12 +83,4 @@
     flex-wrap: wrap;
     justify-content: center;
   }
-}
-
-/* Hozir ochilgan sahifaning havolasi */
-.navbar-links a.active {
-  color: #60a5fa;
-  font-weight: 700;
-  border-bottom: 2px solid #60a5fa;
-  padding-bottom: 5px;
 }
