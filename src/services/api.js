@@ -24,3 +24,56 @@ export async function getArticle(slug) {
 
   return data;
 }
+
+
+
+
+// Umumiy Authentication so'rovlari uchun yordamchi funksiya
+async function authRequest(endpoint, method = "GET", body = null, token = null) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Token ${token}` }),
+    },
+    ...(body && { body: JSON.stringify(body) }),
+  });
+
+  const data = await response.json();
+
+  // Server xatolarini yo'qotmasdan qaytaramiz
+  if (!response.ok) {
+    const error = new Error("Serverda xatolik yuz berdi");
+    error.status = response.status;
+    error.errors = data.errors || {};
+    throw error;
+  }
+
+  return data;
+}
+
+// 1. Ro'yxatdan o'tish
+export async function registerUser(userData) {
+  return authRequest("/users", "POST", {
+    user: userData,
+  });
+}
+
+// 2. Login qilish
+export async function loginUser(userData) {
+  return authRequest("/users/login", "POST", {
+    user: userData,
+  });
+}
+
+// 3. Hozirgi foydalanuvchini olish
+export async function getCurrentUser(token) {
+  return authRequest("/user", "GET", null, token);
+}
+
+// 4. Profil ma'lumotlarini yangilash
+export async function updateUser(userData, token) {
+  return authRequest("/user", "PUT", {
+    user: userData,
+  }, token);
+}

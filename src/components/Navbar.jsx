@@ -1,7 +1,9 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
-function Navbar({ favorites }) {
+function Navbar({ favorites, user, setUser }) {
+  const navigate = useNavigate();
+
   return (
     <nav className="navbar">
       {/* Sayt logotipi */}
@@ -11,12 +13,37 @@ function Navbar({ favorites }) {
 
       {/* Navigatsiya havolalari */}
       <div className="navbar-links">
-        <NavLink to="/" end >Home</NavLink>
+        <NavLink to="/" end>
+          Home
+        </NavLink>
         <NavLink to="/articles">Articles</NavLink>
         <NavLink to="/favorites">
           <span className="navbar-link-text">♡ Favorites</span>
           <span className="favorites-count">{favorites.length}</span>
         </NavLink>
+
+        {user ? (
+          <>
+            <NavLink to="/profile">{user.username}</NavLink>
+
+            <NavLink to="/settings">Settings</NavLink>
+
+            <button
+              onClick={() => {
+                localStorage.removeItem("token");
+                setUser(null);
+                navigate("/");
+              }}
+            >
+              Log out
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/sign-in">Sign in</NavLink>
+            <NavLink to="/sign-up">Sign up</NavLink>
+          </>
+        )}
       </div>
     </nav>
   );
