@@ -12,6 +12,7 @@ import SettingsPage from "./pages/SettingsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateArticlePage from "./pages/CreateArticlePage";
+import EditArticlePage from "./pages/EditArticlePage";
 
 function App() {
   // localStorage'dan Favorites ro'yxatini yuklaymiz
@@ -65,7 +66,7 @@ function App() {
         <Route
           path="/articles/:slug"
           element={
-            <ArticlePage favorites={favorites} setFavorites={setFavorites} />
+            <ArticlePage favorites={favorites} setFavorites={setFavorites} user={user} />
           }
         />
         <Route
@@ -79,10 +80,8 @@ function App() {
         <Route
           path="/settings"
           element={
-            <ProtectedRoute user={user}>
-              {" "}
-              authLoading={authLoading}
-              <SettingsPage user={user} setUser={setUser} />
+            <ProtectedRoute user={user} authLoading={authLoading}>
+             <SettingsPage user={user} setUser={setUser} />
             </ProtectedRoute>
           }
         />
@@ -92,6 +91,14 @@ function App() {
           element={
             <ProtectedRoute user={user} authLoading={authLoading}>
               <CreateArticlePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/editor/:slug"
+          element={
+            <ProtectedRoute user={user} authLoading={authLoading}>
+              <EditArticlePage />
             </ProtectedRoute>
           }
         />

@@ -1,8 +1,9 @@
-
 const API_URL = "https://realworld.habsida.net/api";
 
 export async function getArticles(limit = 10, offset = 0) {
-  const response = await fetch(`${API_URL}/articles?limit=${limit}&offset=${offset}`);
+  const response = await fetch(
+    `${API_URL}/articles?limit=${limit}&offset=${offset}`
+  );
 
   if (!response.ok) {
     throw new Error("Maqolalarni yuklashda xatolik yuz berdi");
@@ -28,7 +29,9 @@ export async function getArticle(slug) {
 // Foydalanuvchining maqolalarini olish
 export async function getUserArticles(username) {
   const response = await fetch(
-    `${API_URL}/articles?author=${encodeURIComponent(username)}&limit=10&offset=0`
+    `${API_URL}/articles?author=${encodeURIComponent(
+      username
+    )}&limit=10&offset=0`
   );
 
   if (!response.ok) {
@@ -38,10 +41,13 @@ export async function getUserArticles(username) {
   return response.json();
 }
 
-
-
 // Umumiy Authentication so'rovlari uchun yordamchi funksiya
-async function authRequest(endpoint, method = "GET", body = null, token = null) {
+async function authRequest(
+  endpoint,
+  method = "GET",
+  body = null,
+  token = null
+) {
   const response = await fetch(`${API_URL}${endpoint}`, {
     method,
     headers: {
@@ -51,13 +57,23 @@ async function authRequest(endpoint, method = "GET", body = null, token = null) 
     ...(body && { body: JSON.stringify(body) }),
   });
 
-  const data = await response.json();
+  let data = null;
+  const responseText = await response.text();
+
+  if (responseText) {
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      data = { message: responseText };
+    }
+  }
 
   // Server xatolarini yo'qotmasdan qaytaramiz
   if (!response.ok) {
     const error = new Error("Serverda xatolik yuz berdi");
     error.status = response.status;
-    error.errors = data.errors || {};
+    error.errors = data?.errors || {};
+    error.message = data?.message || `Server xatosi: ${response.status}`;
     throw error;
   }
 
@@ -85,17 +101,32 @@ export async function getCurrentUser(token) {
 
 // 4. Profil ma'lumotlarini yangilash
 export async function updateUser(userData, token) {
-  return authRequest("/user", "PUT", {
-    user: userData,
-  }, token);
+  return authRequest(
+    "/user",
+    "PUT",
+    {
+      user: userData,
+    },
+    token
+  );
 }
 
 // Yangi maqola yaratish
 export async function createArticle(articleData, token) {
+  return authRequest("/articles", "POST", { article: articleData }, token);
+}
+
+// Maqolani tahrirlash
+export async function updateArticle(slug, articleData, token) {
   return authRequest(
-    "/articles",
-    "POST",
+    `/articles/${slug}`,
+    "PUT",
     { article: articleData },
     token
   );
+}
+
+// Maqolani o'chirish
+export async function deleteArticle(slug, token) {
+  return authRequest(`/articles/${slug}`, "DELETE", null, token);
 }
