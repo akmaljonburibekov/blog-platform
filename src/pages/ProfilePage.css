@@ -85,6 +85,30 @@
   font-size: 14px;
 }
 
+/* Profilga kirish uchun xabar */
+.profile-message {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 30px;
+  text-align: center;
+  background: #f1f5f9;
+  color: #1e3a5f;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Telefon uchun */
+@media (max-width: 600px) {
+  .profile-message {
+    margin: 40px 15px;
+    padding: 22px 15px;
+    font-size: 16px;
+  }
+}
+
 
 /* Planshet ekranlari uchun */
 @media (min-width: 481px) and (max-width: 900px) {
