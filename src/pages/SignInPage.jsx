@@ -1,3 +1,4 @@
+import "./SignInPage.css";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { loginUser } from "../services/api";
@@ -46,7 +47,7 @@ function SignInPage({ setUser }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form className="sign-in-form" onSubmit={handleSubmit(onSubmit)}>
       <h1>Sign In</h1>
 
       {/* Email */}

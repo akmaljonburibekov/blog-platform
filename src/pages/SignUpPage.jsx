@@ -1,3 +1,4 @@
+import "./SignUpPage.css";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/api";
@@ -6,6 +7,8 @@ import { useState } from "react";
 function SignUpPage({ setUser }) {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -27,7 +30,7 @@ function SignUpPage({ setUser }) {
     } catch (error) {
       console.log("Server xatosi:", error);
       console.log("Serverdan kelgan xabar:", error.errors);
-    
+
       Object.entries(error.errors || {}).forEach(([field, messages]) => {
         if (["email", "username"].includes(field)) {
           setError(field, {
@@ -36,10 +39,11 @@ function SignUpPage({ setUser }) {
           });
         }
       });
-    }}
+    }
+  };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form className="sign-up-form" onSubmit={handleSubmit(onSubmit)}>
       <h1>Create Account</h1>
       {/* Username */}
       <input
@@ -76,38 +80,57 @@ function SignUpPage({ setUser }) {
       {errors.email && <p>{errors.email.message}</p>}
 
       {/* Password */}
-      <input
-        autoComplete="new-password"
-        type={showPassword ? "text" : "password"}
-        placeholder="Password"
-        {...register("password", {
-          required: "Password kiritish shart",
-          minLength: {
-            value: 6,
-            message: "Password kamida 6 ta belgidan iborat bo'lishi kerak",
-          },
-          maxLength: {
-            value: 40,
-            message: "Password 40 ta belgidan oshmasligi kerak",
-          },
-        })}
-      />
-      <button type="button" onClick={() => setShowPassword(!showPassword)}>
-        {showPassword ? "🙈" : "👁️"}
-      </button>
+      <div className="password-wrapper">
+        <input
+          autoComplete="new-password"
+          type={showPassword ? "text" : "password"}
+          placeholder="Password"
+          {...register("password", {
+            required: "Password kiritish shart",
+            minLength: {
+              value: 6,
+              message: "Password kamida 6 ta belgidan iborat bo'lishi kerak",
+            },
+            maxLength: {
+              value: 40,
+              message: "Password 40 ta belgidan oshmasligi kerak",
+            },
+          })}
+        />
+
+        <button
+          type="button"
+          className="password-toggle"
+          onClick={() => setShowPassword(!showPassword)}
+        >
+          {showPassword ? "🙈" : "👁️"}
+        </button>
+      </div>
+
       {errors.password && <p>{errors.password.message}</p>}
 
       {/* Repeat Password */}
-      <input
-        type="password"
-        autoComplete="new-password"
-        placeholder="Repeat password"
-        {...register("repeatPassword", {
-          required: "Parolni qayta kiriting",
-          validate: (value, formValues) =>
-            value === formValues.password || "Parollar bir xil emas",
-        })}
-      />
+      <div className="password-wrapper">
+        <input
+          type={showRepeatPassword ? "text" : "password"}
+          autoComplete="new-password"
+          placeholder="Repeat password"
+          {...register("repeatPassword", {
+            required: "Parolni qayta kiriting",
+            validate: (value, formValues) =>
+              value === formValues.password || "Parollar bir xil emas",
+          })}
+        />
+
+        <button
+          type="button"
+          className="password-toggle"
+          onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+        >
+          {showRepeatPassword ? "🙈" : "👁️"}
+        </button>
+      </div>
+
       {errors.repeatPassword && <p>{errors.repeatPassword.message}</p>}
 
       {/* Agreement checkbox */}

@@ -72,13 +72,48 @@
   margin-bottom: 15px;
 }
 
-/* Mobil qurilmalar */
-@media (max-width: 600px) {
+
+/* Planshet ekranlari uchun */
+@media (min-width: 601px) and (max-width: 900px) {
+  .settings-page {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 20px;
+  }
+
   .settings-card {
-    padding: 25px 20px;
+    padding: 32px;
   }
 
   .settings-card h1 {
-    font-size: 25px;
+    font-size: 28px;
+  }
+}
+
+/* Telefon ekranlari uchun */
+@media (max-width: 600px) {
+  .settings-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .settings-card {
+    padding: 22px 18px;
+  }
+
+  .settings-card h1 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+
+  .settings-input,
+  .settings-textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .settings-button {
+    padding: 13px;
+    font-size: 15px;
   }
 }

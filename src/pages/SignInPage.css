@@ -1,0 +1,92 @@
+/* Sign In sahifasi */
+.sign-in-form {
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Sarlavha */
+.sign-in-form h1 {
+  text-align: center;
+  color: #1e3a5f;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* Input maydonlari */
+.sign-in-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.sign-in-form input:focus {
+  border-color: #3b82f6;
+}
+
+/* Xatolik xabarlari */
+.sign-in-form p {
+  color: #dc2626;
+  font-size: 13px;
+  margin: -12px 0 0;
+}
+
+/* Sign In tugmasi */
+.sign-in-form button {
+  width: 100%;
+  padding: 14px;
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sign-in-form button:hover {
+  background: #294f7d;
+}
+
+/* Planshet ekranlari */
+@media (min-width: 601px) and (max-width: 900px) {
+  .sign-in-form {
+    max-width: 420px;
+    padding: 32px;
+    margin: 45px auto;
+  }
+}
+
+/* Telefon ekranlari */
+@media (max-width: 600px) {
+  .sign-in-form {
+    width: auto;
+    margin: 30px 15px;
+    padding: 25px 20px;
+  }
+
+  .sign-in-form h1 {
+    font-size: 25px;
+  }
+
+  .sign-in-form input {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .sign-in-form button {
+    padding: 13px;
+    font-size: 15px;
+  }
+}

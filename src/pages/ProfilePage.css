@@ -84,3 +84,81 @@
   color: #e11d48;
   font-size: 14px;
 }
+
+
+/* Planshet ekranlari uchun */
+@media (min-width: 481px) and (max-width: 900px) {
+  .profile-page {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .profile-card {
+    padding: 30px;
+  }
+
+  .profile-avatar {
+    width: 110px;
+    height: 110px;
+  }
+
+  .profile-articles {
+    padding: 0 20px;
+  }
+
+  .profile-articles h2 {
+    font-size: 24px;
+  }
+
+  .profile-article-card {
+    padding: 22px;
+  }
+}
+
+/* Telefon ekranlari uchun */
+@media (max-width: 480px) {
+  .profile-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .profile-card {
+    padding: 22px 16px;
+  }
+
+  .profile-avatar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .profile-card h1 {
+    font-size: 23px;
+  }
+
+  .profile-card p {
+    font-size: 14px;
+  }
+
+  .profile-articles {
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+
+  .profile-articles h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .profile-article-card {
+    padding: 18px;
+  }
+
+  .profile-article-card h3 {
+    font-size: 18px;
+  }
+
+  .profile-article-card p {
+    font-size: 14px;
+  }
+}

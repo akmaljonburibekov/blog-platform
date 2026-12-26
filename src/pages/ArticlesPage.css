@@ -350,20 +350,30 @@
 
 /* Telefon ekranlari uchun */
 @media (max-width: 700px) {
+  .articles-page {
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+
   .articles-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .articles-header {
+    margin-bottom: 25px;
   }
 
   .articles-header h1 {
     font-size: 28px;
   }
 
-  .pagination {
-    gap: 10px;
+  .articles-header p {
+    font-size: 14px;
   }
 
-  .pagination-button {
-    padding: 9px 12px;
+  .search-wrapper {
+    margin-bottom: 25px;
   }
 
   .search-input {
@@ -382,6 +392,43 @@
   .article-description {
     font-size: 14px;
   }
+
+  .pagination {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pagination-button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .pagination-info {
+    font-size: 13px;
+  }
 }
 
 
+/* Planshet ekranlari uchun */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .articles-page {
+    padding: 0 25px;
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .article-card {
+    padding: 22px;
+  }
+
+  .articles-header h1 {
+    font-size: 34px;
+  }
+
+  .article-card h2 {
+    font-size: 20px;
+  }
+}

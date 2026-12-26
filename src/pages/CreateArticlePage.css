@@ -57,8 +57,51 @@
   background: #294f7d;
 }
 
-@media (max-width: 600px) {
-  .create-article-page form {
+/* Planshet ekranlari uchun */
+@media (min-width: 601px) and (max-width: 900px) {
+  .create-article-page {
+    max-width: 750px;
+    margin: 35px auto;
     padding: 20px;
+  }
+
+  .create-article-page h1 {
+    font-size: 29px;
+  }
+
+  .create-article-page form {
+    padding: 28px;
+  }
+}
+
+/* Telefon ekranlari uchun */
+@media (max-width: 600px) {
+  .create-article-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .create-article-page h1 {
+    font-size: 25px;
+    margin-bottom: 25px;
+  }
+
+  .create-article-page form {
+    padding: 20px 16px;
+  }
+
+  .create-article-page input,
+  .create-article-page textarea {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .create-article-page textarea {
+    min-height: 200px;
+  }
+
+  .create-article-page button {
+    padding: 13px;
+    font-size: 15px;
   }
 }

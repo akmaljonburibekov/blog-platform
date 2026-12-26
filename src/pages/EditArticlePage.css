@@ -59,3 +59,48 @@
 .edit-article-button:hover {
   background: #294f7d;
 }
+
+/* Planshet ekranlari uchun */
+@media (min-width: 601px) and (max-width: 900px) {
+  .edit-article-page {
+    max-width: 700px;
+    margin: 35px auto;
+    padding: 25px;
+  }
+
+  .edit-article-page h1 {
+    font-size: 28px;
+  }
+
+  .edit-article-page form {
+    gap: 16px;
+  }
+}
+
+/* Telefon ekranlari uchun */
+@media (max-width: 600px) {
+  .edit-article-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .edit-article-page h1 {
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+
+  .edit-article-page input,
+  .edit-article-page textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .edit-article-page textarea {
+    min-height: 200px;
+  }
+
+  .edit-article-page button {
+    padding: 13px;
+    font-size: 15px;
+  }
+}

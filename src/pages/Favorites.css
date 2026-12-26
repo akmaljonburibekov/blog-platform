@@ -188,3 +188,29 @@
     font-size: 13px;
   }
 }
+
+/* Planshet ekranlari uchun */
+@media (min-width: 769px) and (max-width: 1000px) {
+  .favorites-page {
+    padding: 0 25px;
+    margin: 35px auto;
+  }
+
+  .favorites-page h1 {
+    font-size: 32px;
+    margin-bottom: 28px;
+  }
+
+  .favorite-card {
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .favorite-card h2 {
+    font-size: 22px;
+  }
+
+  .favorite-card p {
+    font-size: 15px;
+  }
+}
