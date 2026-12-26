@@ -25,6 +25,18 @@ export async function getArticle(slug) {
   return data;
 }
 
+// Foydalanuvchining maqolalarini olish
+export async function getUserArticles(username) {
+  const response = await fetch(
+    `${API_URL}/articles?author=${encodeURIComponent(username)}&limit=10&offset=0`
+  );
+
+  if (!response.ok) {
+    throw new Error("Foydalanuvchi maqolalarini yuklashda xatolik");
+  }
+
+  return response.json();
+}
 
 
 
@@ -76,4 +88,14 @@ export async function updateUser(userData, token) {
   return authRequest("/user", "PUT", {
     user: userData,
   }, token);
+}
+
+// Yangi maqola yaratish
+export async function createArticle(articleData, token) {
+  return authRequest(
+    "/articles",
+    "POST",
+    { article: articleData },
+    token
+  );
 }

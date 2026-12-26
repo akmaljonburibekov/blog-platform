@@ -35,3 +35,52 @@
 .profile-email {
   margin-top: 15px;
 }
+
+
+/* Foydalanuvchi maqolalari */
+.profile-articles {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.profile-articles h2 {
+  color: #1e3a5f;
+  font-size: 26px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 12px;
+}
+
+/* Har bir maqola kartasi */
+.profile-article-card {
+  background: #ffffff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.profile-article-card h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+.profile-article-card h3 a {
+  color: #1e3a5f;
+  text-decoration: none;
+}
+
+.profile-article-card h3 a:hover {
+  color: #3b82f6;
+}
+
+.profile-article-card p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.profile-article-card span {
+  color: #e11d48;
+  font-size: 14px;
+}

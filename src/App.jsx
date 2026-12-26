@@ -11,6 +11,7 @@ import { getCurrentUser } from "./services/api";
 import SettingsPage from "./pages/SettingsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import CreateArticlePage from "./pages/CreateArticlePage";
 
 function App() {
   // localStorage'dan Favorites ro'yxatini yuklaymiz
@@ -31,7 +32,7 @@ function App() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-  
+
     if (token) {
       getCurrentUser(token)
         .then((response) => {
@@ -78,12 +79,22 @@ function App() {
         <Route
           path="/settings"
           element={
-            <ProtectedRoute user={user}> authLoading={authLoading}
+            <ProtectedRoute user={user}>
+              {" "}
+              authLoading={authLoading}
               <SettingsPage user={user} setUser={setUser} />
             </ProtectedRoute>
           }
         />
         <Route path="/profile" element={<ProfilePage user={user} />} />
+        <Route
+          path="/editor"
+          element={
+            <ProtectedRoute user={user} authLoading={authLoading}>
+              <CreateArticlePage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </>
   );

@@ -1,0 +1,64 @@
+
+.create-article-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.create-article-page h1 {
+  text-align: center;
+  color: #1e3a5f;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.create-article-page form {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.create-article-page input,
+.create-article-page textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.create-article-page input:focus,
+.create-article-page textarea:focus {
+  border-color: #3b82f6;
+}
+
+.create-article-page textarea {
+  min-height: 250px;
+  resize: vertical;
+}
+
+.create-article-page button {
+  width: 100%;
+  padding: 15px;
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.create-article-page button:hover {
+  background: #294f7d;
+}
+
+@media (max-width: 600px) {
+  .create-article-page form {
+    padding: 20px;
+  }
+}
