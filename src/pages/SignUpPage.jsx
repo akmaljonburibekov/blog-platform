@@ -1,8 +1,11 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/api";
+import { useState } from "react";
 
 function SignUpPage({ setUser }) {
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -20,17 +23,20 @@ function SignUpPage({ setUser }) {
 
       localStorage.setItem("token", response.user.token);
       setUser(response.user);
+      navigate("/profile");
     } catch (error) {
+      console.log("Server xatosi:", error);
+      console.log("Serverdan kelgan xabar:", error.errors);
+    
       Object.entries(error.errors || {}).forEach(([field, messages]) => {
-        if (field === "email" || field === "username") {
+        if (["email", "username"].includes(field)) {
           setError(field, {
             type: "server",
             message: messages.join(", "),
           });
         }
       });
-    }
-  };
+    }}
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -38,6 +44,7 @@ function SignUpPage({ setUser }) {
       {/* Username */}
       <input
         type="text"
+        autoComplete="username"
         placeholder="Username"
         {...register("username", {
           required: "Username kiritish shart",
@@ -56,6 +63,7 @@ function SignUpPage({ setUser }) {
       {/* Email */}
       <input
         type="email"
+        autoComplete="email"
         placeholder="Email"
         {...register("email", {
           required: "Email kiritish shart",
@@ -69,7 +77,8 @@ function SignUpPage({ setUser }) {
 
       {/* Password */}
       <input
-        type="password"
+        autoComplete="new-password"
+        type={showPassword ? "text" : "password"}
         placeholder="Password"
         {...register("password", {
           required: "Password kiritish shart",
@@ -83,11 +92,15 @@ function SignUpPage({ setUser }) {
           },
         })}
       />
+      <button type="button" onClick={() => setShowPassword(!showPassword)}>
+        {showPassword ? "🙈" : "👁️"}
+      </button>
       {errors.password && <p>{errors.password.message}</p>}
 
       {/* Repeat Password */}
       <input
         type="password"
+        autoComplete="new-password"
         placeholder="Repeat password"
         {...register("repeatPassword", {
           required: "Parolni qayta kiriting",

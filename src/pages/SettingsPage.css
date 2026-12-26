@@ -1,0 +1,84 @@
+
+/* Settings sahifasining umumiy ko'rinishi */
+.settings-page {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+/* Oq karta */
+.settings-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Sarlavha */
+.settings-card h1 {
+  text-align: center;
+  color: #1e3a5f;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+/* Input va textarea */
+.settings-input,
+.settings-textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.settings-input:focus,
+.settings-textarea:focus {
+  border-color: #3b82f6;
+}
+
+/* Bio maydoni */
+.settings-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Yangilash tugmasi */
+.settings-button {
+  width: 100%;
+  padding: 14px;
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.settings-button:hover {
+  background: #294f7d;
+}
+
+/* Xatolik xabarlari */
+.settings-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 15px;
+}
+
+/* Mobil qurilmalar */
+@media (max-width: 600px) {
+  .settings-card {
+    padding: 25px 20px;
+  }
+
+  .settings-card h1 {
+    font-size: 25px;
+  }
+}
