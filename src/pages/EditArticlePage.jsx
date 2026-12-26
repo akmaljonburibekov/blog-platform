@@ -47,15 +47,13 @@ function EditArticlePage() {
         title: data.title,
         description: data.description,
         body: data.body,
-        tagList: data.tagList
-          ? data.tagList
-              .split(",")
-              .map((tag) => tag.trim())
-              .filter(Boolean)
-          : [],
+        tagList: data.tagList.split(",").map((tag) => tag.trim()).filter(Boolean),
       };
+      console.log("Formadan kelgan Tags:", data.tagList);
 
+      console.log("Yuborilayotgan maqola:", articleData);
       const response = await updateArticle(slug, articleData, token);
+      console.log("Yangilangan maqola:", response.article);
 
       navigate(`/articles/${response.article.slug}`);
     } catch (error) {

@@ -79,6 +79,74 @@
   border-color: #e11d48;
 }
 
+/* Favorites sahifasidagi xatolik oynasi */
+.favorites-error {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.favorites-error h2 {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+.favorites-error p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.favorites-error button {
+  padding: 10px 22px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.favorites-error button:hover {
+  background: #1d4ed8;
+}
+
+/* Favorites bo'sh bo'lgandagi ko'rinish */
+.empty-favorites {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 35px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.empty-favorites h2 {
+  color: #1e3a5f;
+  margin-bottom: 15px;
+}
+
+.empty-favorites p {
+  color: #64748b;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.empty-favorites a {
+  display: inline-block;
+  padding: 10px 22px;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.empty-favorites a:hover {
+  background: #1d4ed8;
+}
+
 
 /* Planshet va mobil ekranlar */
 @media (max-width: 768px) {

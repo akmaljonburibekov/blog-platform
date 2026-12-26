@@ -433,6 +433,42 @@
   margin-bottom: 10px;
 }
 
+/* Maqola yuklanishidagi xatolik */
+.article-error {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 30px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.article-error h2 {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+.article-error p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.article-error a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Maqola yuklanayotgan paytdagi ko'rinish */
+.articles-loading {
+  text-align: center;
+  margin: 80px auto;
+  font-size: 20px;
+  font-weight: 600;
+  color: #64748b;
+}
+
 
 /* Planshet ekranlari */
 @media (max-width: 768px) {

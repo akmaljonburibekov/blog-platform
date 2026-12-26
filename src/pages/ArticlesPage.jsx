@@ -73,7 +73,15 @@ useEffect(() => {
   }
 
   if (error) {
-    return <p className="articles-error">Error: {error}</p>;
+    return (
+      <div className="articles-error">
+        <h2>Something went wrong!</h2>
+        <p>{error}</p>
+        <button onClick={() => window.location.reload()}>
+          Try Again
+        </button>
+      </div>
+    );
   }
 
     // Serverdan kelgan maqolalar
@@ -97,7 +105,7 @@ return (
       />
     </div>
 
-    {articles.length > 0 ? (
+    {filteredArticles.length > 0 ? (
       <div className="articles-grid">
         {filteredArticles.map((article) => (
           <article className="article-card" key={article.slug}>

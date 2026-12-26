@@ -98,6 +98,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
         const data = await getArticle(slug);
 
         setArticle(data.article);
+        console.log("Sahifaga yuklangan maqola:", data.article);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -118,7 +119,13 @@ function ArticlePage({ favorites, setFavorites, user }) {
   }
 
   if (error) {
-    return <p>Error: {error}</p>;
+    return (
+      <div className="article-error">
+        <h2>Something went wrong!</h2>
+        <p>{error}</p>
+        <Link to="/articles">Back to articles</Link>
+      </div>
+    );
   }
 
   return (
@@ -158,7 +165,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
         </div>
 
         <div className="article-footer">
-          
+
           {user?.username === article.author.username && (
             <Link
               className="edit-article-button"
