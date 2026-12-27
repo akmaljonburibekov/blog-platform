@@ -1,11 +1,12 @@
 import "./ArticlePage.css";
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { getArticle, deleteArticle } from "../services/api";
 import ReactMarkdown from "react-markdown";
 
 function ArticlePage({ favorites, setFavorites, user }) {
   const { slug } = useParams();
+  const navigate = useNavigate();
 
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -44,7 +45,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
       await deleteArticle(article.slug, token);
   
       alert("Maqola muvaffaqiyatli o'chirildi!");
-      window.location.href = "/articles";
+      navigate("/articles");
     } catch (error) {
       console.log("Maqolani o'chirishda xatolik:", error);
       alert("Maqolani o'chirishda xatolik yuz berdi.");
