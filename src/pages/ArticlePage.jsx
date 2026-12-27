@@ -11,6 +11,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   // Izoh muallifining ismi
   const [authorName, setAuthorName] = useState("");
@@ -37,19 +38,12 @@ function ArticlePage({ favorites, setFavorites, user }) {
 
   // Maqolani o'chirish
   const handleDelete = async () => {
-    const confirmDelete = window.confirm(
-      "Haqiqatan ham bu maqolani o'chirmoqchimisiz?"
-    );
-
-    if (!confirmDelete) return;
-
     try {
       const token = localStorage.getItem("token");
-
+  
       await deleteArticle(article.slug, token);
-
+  
       alert("Maqola muvaffaqiyatli o'chirildi!");
-
       window.location.href = "/articles";
     } catch (error) {
       console.log("Maqolani o'chirishda xatolik:", error);
@@ -129,6 +123,32 @@ function ArticlePage({ favorites, setFavorites, user }) {
   }
 
   return (
+    <>
+    {showDeleteModal && (
+      <div className="delete-modal-overlay">
+        <div className="delete-modal">
+          <h2>Delete Article?</h2>
+          <p>Are you sure you want to delete this article?</p>
+    
+          <div className="delete-modal-actions">
+            <button
+              className="cancel-delete-button"
+              onClick={() => setShowDeleteModal(false)}
+            >
+              Cancel
+            </button>
+    
+            <button
+              className="confirm-delete-button"
+              onClick={handleDelete}
+            >
+              Yes, Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
     <main className="article-page">
       <Link className="back-link" to="/articles">
         ← Back to articles
@@ -169,16 +189,19 @@ function ArticlePage({ favorites, setFavorites, user }) {
           {user?.username === article.author.username && (
             <Link
               className="edit-article-button"
-              to={`/editor/${article.slug}`}
+              to={`/articles/${article.slug}/edit`}
             >
               Edit Article
             </Link>
           )}
 
           {user?.username === article.author.username && (
-            <button className="delete-article-button" onClick={handleDelete}>
-              Delete Article
-            </button>
+            <button
+            className="delete-article-button"
+            onClick={() => setShowDeleteModal(true)}
+          >
+            Delete Article
+          </button>
           )}
 
           <button
@@ -239,6 +262,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
         </section>
       </article>
     </main>
+    </>
   );
 }
 

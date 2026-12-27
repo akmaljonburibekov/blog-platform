@@ -24,8 +24,8 @@ function App() {
   // Login qilingan foydalanuvchini saqlaymiz
   const [user, setUser] = useState(null);
 
-  const [authLoading, setAuthLoading] = useState(
-    () => Boolean(localStorage.getItem("token"))
+  const [authLoading, setAuthLoading] = useState(() =>
+    Boolean(localStorage.getItem("token")),
   );
 
   // Favorites o'zgarganda localStorage'ga saqlaymiz
@@ -59,13 +59,21 @@ function App() {
         <Route
           path="/"
           element={
-            <HomePage favorites={favorites} setFavorites={setFavorites}  user={user} />
+            <HomePage
+              favorites={favorites}
+              setFavorites={setFavorites}
+              user={user}
+            />
           }
         />
         <Route
           path="/articles"
           element={
-            <ArticlesPage favorites={favorites} setFavorites={setFavorites} user={user} />
+            <ArticlesPage
+              favorites={favorites}
+              setFavorites={setFavorites}
+              user={user}
+            />
           }
         />
         <Route
@@ -96,7 +104,7 @@ function App() {
         />
         <Route path="/profile" element={<ProfilePage user={user} />} />
         <Route
-          path="/editor"
+          path="/new-article"
           element={
             <ProtectedRoute user={user} authLoading={authLoading}>
               <CreateArticlePage />
@@ -104,7 +112,7 @@ function App() {
           }
         />
         <Route
-          path="/editor/:slug"
+          path="/articles/:slug/edit"
           element={
             <ProtectedRoute user={user} authLoading={authLoading}>
               <EditArticlePage />

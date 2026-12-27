@@ -26,7 +26,7 @@ function Navbar({ favorites, user, setUser }) {
           <>
             <NavLink to="/profile">{user.username}</NavLink>
             <NavLink to="/settings">Settings</NavLink>
-            <NavLink to="/editor">Write Article</NavLink>
+            <NavLink to="/new-article">Write Article</NavLink>
 
             <button
               onClick={() => {

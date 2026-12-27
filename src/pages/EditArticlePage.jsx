@@ -1,5 +1,5 @@
 import "./EditArticlePage.css";
-import { useForm } from "react-hook-form";
+import ArticleForm from "../components/ArticleForm";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getArticle, updateArticle } from "../services/api";
@@ -9,26 +9,14 @@ function EditArticlePage() {
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm();
+  const [article, setArticle] = useState(null);
+ 
 
   // Mavjud maqolani yuklash
   useEffect(() => {
     getArticle(slug)
       .then((data) => {
-        const article = data.article;
-
-        reset({
-          title: article.title,
-          description: article.description,
-          body: article.body,
-          tagList: article.tagList.join(", "),
-        });
+        setArticle(data.article);
       })
       .catch((error) => {
         console.log("Maqolani yuklashda xatolik:", error);
@@ -36,7 +24,7 @@ function EditArticlePage() {
       .finally(() => {
         setLoading(false);
       });
-  }, [slug, reset]);
+  }, [slug]);
 
   // Maqolani yangilash
   const onSubmit = async (data) => {
@@ -66,46 +54,23 @@ function EditArticlePage() {
   }
 
   return (
-    <div className="edit-article-page">
-      <h1>Edit Article</h1>
+  <div className="edit-article-page">
+    <h1>Edit Article</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <input
-          type="text"
-          placeholder="Article Title"
-          {...register("title", {
-            required: "Sarlavha kiritish shart",
-          })}
-        />
-        {errors.title && <p>{errors.title.message}</p>}
-
-        <input
-          type="text"
-          placeholder="Article Description"
-          {...register("description", {
-            required: "Tavsif kiritish shart",
-          })}
-        />
-        {errors.description && <p>{errors.description.message}</p>}
-
-        <textarea
-          placeholder="Write your article"
-          {...register("body", {
-            required: "Maqola matnini yozish shart",
-          })}
-        />
-        {errors.body && <p>{errors.body.message}</p>}
-
-        <input
-          type="text"
-          placeholder="Tags separated by commas"
-          {...register("tagList")}
-        />
-
-        <button type="submit">Update Article</button>
-      </form>
-    </div>
-  );
+    {article && (
+      <ArticleForm
+        defaultValues={{
+          title: article.title,
+          description: article.description,
+          body: article.body,
+          tagList: article.tagList.join(", "),
+        }}
+        onSubmit={onSubmit}
+        buttonText="Update Article"
+      />
+    )}
+  </div>
+);
 }
 
 export default EditArticlePage;

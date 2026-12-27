@@ -346,6 +346,68 @@
   border-radius: 10px;
 }
 
+/* Modal orqa foni */
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal oynasi */
+.delete-modal {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal h2 {
+  color: #172033;
+  margin-bottom: 15px;
+}
+
+.delete-modal p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Tugmalar */
+.delete-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cancel-delete-button,
+.confirm-delete-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-delete-button {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.confirm-delete-button {
+  background: #dc3545;
+  color: white;
+}
+
+.confirm-delete-button:hover {
+  background: #b02a37;
+}
+
 
 
 /* Telefon ekranlari uchun */

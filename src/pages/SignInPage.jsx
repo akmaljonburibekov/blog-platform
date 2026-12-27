@@ -23,6 +23,7 @@ function SignInPage({ setUser }) {
       localStorage.setItem("token", response.user.token);
       navigate("/");
     } catch (error) {
+      console.log("Login xatosi:", error.status, error.errors, error.message);
       const serverErrors = error.errors || {};
 
       if (serverErrors.email) {

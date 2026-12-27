@@ -23,6 +23,7 @@ function SignUpPage({ setUser }) {
         email: data.email,
         password: data.password,
       });
+      console.log("Signup javobi:", response);
 
       localStorage.setItem("token", response.user.token);
       setUser(response.user);
