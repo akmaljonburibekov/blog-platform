@@ -8,7 +8,7 @@ import {
 } from "../services/api";
 
 // App.jsx dan Favorites ma'lumotlarini qabul qilamiz
-function ArticlesPage({ favorites, setFavorites, user }) {
+function ArticlesPage({ setFavorites, user }) {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

@@ -4,7 +4,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { getArticle, deleteArticle } from "../services/api";
 import ReactMarkdown from "react-markdown";
 
-function ArticlePage({ setFavorites, user }) {
+function ArticlePage({favorites, setFavorites, user }) {
   const { slug } = useParams();
   const navigate = useNavigate();
 
