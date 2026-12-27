@@ -1,8 +1,13 @@
 const API_URL = "https://realworld.habsida.net/api";
 
-export async function getArticles(limit = 10, offset = 0) {
+export async function getArticles(limit = 10, offset = 0, token = null) {
   const response = await fetch(
-    `${API_URL}/articles?limit=${limit}&offset=${offset}`
+    `${API_URL}/articles?limit=${limit}&offset=${offset}`,
+    {
+      headers: {
+        ...(token && { Authorization: `Token ${token}` }),
+      },
+    }
   );
 
   if (!response.ok) {
@@ -14,6 +19,7 @@ export async function getArticles(limit = 10, offset = 0) {
   return data;
 }
 
+// Bitta maqolani olish
 export async function getArticle(slug) {
   const response = await fetch(`${API_URL}/articles/${slug}`);
 
@@ -21,9 +27,7 @@ export async function getArticle(slug) {
     throw new Error("Maqolani yuklashda xatolik yuz berdi");
   }
 
-  const data = await response.json();
-
-  return data;
+  return response.json();
 }
 
 // Foydalanuvchining maqolalarini olish
@@ -129,4 +133,25 @@ export async function updateArticle(slug, articleData, token) {
 // Maqolani o'chirish
 export async function deleteArticle(slug, token) {
   return authRequest(`/articles/${slug}`, "DELETE", null, token);
+}
+
+
+// Maqolaga Like bosish
+export async function favoriteArticle(slug, token) {
+  return authRequest(
+    `/articles/${slug}/favorite`,
+    "POST",
+    null,
+    token
+  );
+}
+
+// Maqoladan Like ni olib tashlash
+export async function unfavoriteArticle(slug, token) {
+  return authRequest(
+    `/articles/${slug}/favorite`,
+    "DELETE",
+    null,
+    token
+  );
 }

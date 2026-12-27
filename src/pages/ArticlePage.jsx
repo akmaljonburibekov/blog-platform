@@ -4,7 +4,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { getArticle, deleteArticle } from "../services/api";
 import ReactMarkdown from "react-markdown";
 
-function ArticlePage({ favorites, setFavorites, user }) {
+function ArticlePage({ setFavorites, user }) {
   const { slug } = useParams();
   const navigate = useNavigate();
 
@@ -41,9 +41,9 @@ function ArticlePage({ favorites, setFavorites, user }) {
   const handleDelete = async () => {
     try {
       const token = localStorage.getItem("token");
-  
+
       await deleteArticle(article.slug, token);
-  
+
       alert("Maqola muvaffaqiyatli o'chirildi!");
       navigate("/articles");
     } catch (error) {
@@ -79,7 +79,7 @@ function ArticlePage({ favorites, setFavorites, user }) {
     setComments((prevComments) => ({
       ...prevComments,
       [article.slug]: (prevComments[article.slug] || []).filter(
-        (comment) => comment.id !== commentId
+        (comment) => comment.id !== commentId,
       ),
     }));
   };
@@ -125,144 +125,149 @@ function ArticlePage({ favorites, setFavorites, user }) {
 
   return (
     <>
-    {showDeleteModal && (
-      <div className="delete-modal-overlay">
-        <div className="delete-modal">
-          <h2>Delete Article?</h2>
-          <p>Are you sure you want to delete this article?</p>
-    
-          <div className="delete-modal-actions">
-            <button
-              className="cancel-delete-button"
-              onClick={() => setShowDeleteModal(false)}
-            >
-              Cancel
-            </button>
-    
-            <button
-              className="confirm-delete-button"
-              onClick={handleDelete}
-            >
-              Yes, Delete
-            </button>
-          </div>
-        </div>
-      </div>
-    )}
+      {showDeleteModal && (
+        <div className="delete-modal-overlay">
+          <div className="delete-modal">
+            <h2>Delete Article?</h2>
+            <p>Are you sure you want to delete this article?</p>
 
-    <main className="article-page">
-      <Link className="back-link" to="/articles">
-        ← Back to articles
-      </Link>
+            <div className="delete-modal-actions">
+              <button
+                className="cancel-delete-button"
+                onClick={() => setShowDeleteModal(false)}
+              >
+                Cancel
+              </button>
 
-      <article className="article-details">
-        <header className="article-header">
-          <h1>{article.title}</h1>
-          <p>{article.description}</p>
-        </header>
-
-        <div className="author-info">
-          {!imageError && article.author.image ? (
-            <img
-              className="author-image"
-              src={article.author.image}
-              alt={article.author.username}
-              onError={() => setImageError(true)}
-            />
-          ) : (
-            <div className="author-avatar">
-              {article.author.username.charAt(0).toUpperCase()}
+              <button className="confirm-delete-button" onClick={handleDelete}>
+                Yes, Delete
+              </button>
             </div>
-          )}
-
-          <div>
-            <span className="author-name">{article.author.username}</span>
-            <span className="author-label">Article author</span>
           </div>
         </div>
+      )}
 
-        <div className="article-body">
-          <ReactMarkdown>{article.body}</ReactMarkdown>
-        </div>
+      <main className="article-page">
+        <Link className="back-link" to="/articles">
+          ← Back to articles
+        </Link>
 
-        <div className="article-footer">
+        <article className="article-details">
+          <header className="article-header">
+            <h1>{article.title}</h1>
+            <p>{article.description}</p>
+          </header>
 
-          {user?.username === article.author.username && (
-            <Link
-              className="edit-article-button"
-              to={`/articles/${article.slug}/edit`}
-            >
-              Edit Article
-            </Link>
-          )}
-
-          {user?.username === article.author.username && (
-            <button
-            className="delete-article-button"
-            onClick={() => setShowDeleteModal(true)}
-          >
-            Delete Article
-          </button>
-          )}
-
-          <button
-            className="article-favorites"
-            onClick={() => toggleFavorite(article.slug)}
-          >
-            {favorites.includes(article.slug) ? "♥" : "♡"}{" "}
-            {favorites.includes(article.slug) ? "Saved" : "Add to Favorites"}
-          </button>
-
-          <div className="article-tags">
-            {article.tagList.map((tag) => (
-              <span className="article-tag" key={tag}>
-                #{tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Comments bo'limi */}
-        <section className="comments-section">
-          <h2>Comments ({(comments[article.slug] || []).length})</h2>
-
-          <form onSubmit={addComment} className="comment-form">
-            <input
-              type="text"
-              placeholder="Your name..."
-              value={authorName}
-              onChange={(e) => setAuthorName(e.target.value)}
-            />
-            <textarea
-              placeholder="Write your comment..."
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-            />
-
-            <button type="submit">Post Comment</button>
-          </form>
-
-          <div className="comments-list">
-            {(comments[article.slug] || []).map((comment) => (
-              <div className="comment-card" key={comment.id}>
-                <div className="comment-author">
-                  <div className="comment-avatar">
-                    {(comment.author || "Guest").charAt(0).toUpperCase()}
-                  </div>
-                  <strong>{comment.author || "Guest"}</strong>
-                </div>
-
-                <p>{comment.text}</p>
-
-                <button onClick={() => deleteComment(comment.id)}>
-                  Delete
-                </button>
+          <div className="author-info">
+            {!imageError && article.author.image ? (
+              <img
+                className="author-image"
+                src={article.author.image}
+                alt={article.author.username}
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="author-avatar">
+                {article.author.username.charAt(0).toUpperCase()}
               </div>
-            ))}
+            )}
+
+            <div>
+              <span className="author-name">{article.author.username}</span>
+              <span className="author-label">Article author</span>
+            </div>
           </div>
-        </section>
-      </article>
-    </main>
+
+          <div className="article-body">
+            <ReactMarkdown>{article.body}</ReactMarkdown>
+          </div>
+
+          <div className="article-footer">
+            {user?.username === article.author.username && (
+              <Link
+                className="edit-article-button"
+                to={`/articles/${article.slug}/edit`}
+              >
+                Edit Article
+              </Link>
+            )}
+
+            {user?.username === article.author.username && (
+              <button
+                className="delete-article-button"
+                onClick={() => setShowDeleteModal(true)}
+              >
+                Delete Article
+              </button>
+            )}
+
+            {user && (
+              <button
+                className="article-favorites"
+                onClick={() => toggleFavorite(article.slug)}
+              >
+                {favorites.includes(article.slug) ? "♥" : "♡"}{" "}
+                {favorites.includes(article.slug)
+                  ? "Saved"
+                  : "Add to Favorites"}
+              </button>
+            )}
+
+            <div className="article-tags">
+              {article.tagList.map((tag) => (
+                <span className="article-tag" key={tag}>
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Comments bo'limi */}
+          <section className="comments-section">
+            <h2>Comments ({(comments[article.slug] || []).length})</h2>
+
+            {user && (
+              <form onSubmit={addComment} className="comment-form">
+                <input
+                  type="text"
+                  placeholder="Your name..."
+                  value={authorName}
+                  onChange={(e) => setAuthorName(e.target.value)}
+                />
+
+                <textarea
+                  placeholder="Write your comment..."
+                  value={commentText}
+                  onChange={(e) => setCommentText(e.target.value)}
+                />
+
+                <button type="submit">Post Comment</button>
+              </form>
+            )}
+
+            <div className="comments-list">
+              {(comments[article.slug] || []).map((comment) => (
+                <div className="comment-card" key={comment.id}>
+                  <div className="comment-author">
+                    <div className="comment-avatar">
+                      {(comment.author || "Guest").charAt(0).toUpperCase()}
+                    </div>
+                    <strong>{comment.author || "Guest"}</strong>
+                  </div>
+
+                  <p>{comment.text}</p>
+
+                  {user && (
+                    <button onClick={() => deleteComment(comment.id)}>
+                      Delete
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        </article>
+      </main>
     </>
   );
 }

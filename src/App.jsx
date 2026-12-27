@@ -89,7 +89,7 @@ function App() {
         <Route
           path="/favorites"
           element={
-            <FavoritesPage favorites={favorites} setFavorites={setFavorites} />
+            <FavoritesPage favorites={favorites} setFavorites={setFavorites} user={user} />
           }
         />
         <Route path="/sign-up" element={<SignUpPage setUser={setUser} />} />

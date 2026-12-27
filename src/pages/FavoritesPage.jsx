@@ -1,20 +1,31 @@
 import "./Favorites.css";
-import { getArticle } from "../services/api";
+import { getArticle, unfavoriteArticle } from "../services/api";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-function FavoritesPage({ favorites, setFavorites }) {
+function FavoritesPage({ favorites, setFavorites, user }) {
   // Favorites maqolalarining to'liq ma'lumotlarini saqlaymiz
   const [favoriteArticles, setFavoriteArticles] = useState([]);
   // Maqolalar yuklanayotganini kuzatamiz
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Maqolani Favorites ro'yxatidan o'chiramiz
-  const removeFavorite = (slug) => {
-    setFavorites((prevFavorites) =>
-      prevFavorites.filter((item) => item !== slug)
-    );
+  // Maqolani Favorites ro'yxatidan o'chirish
+  const removeFavorite = async (slug) => {
+    if (!user) return;
+
+    const token = localStorage.getItem("token");
+
+    try {
+      await unfavoriteArticle(slug, token);
+
+      setFavorites((prevFavorites) =>
+        prevFavorites.filter((item) => item !== slug),
+      );
+    } catch (error) {
+      console.error("Favoritesdan o'chirishda xatolik:", error);
+      alert("Maqolani o'chirishda xatolik yuz berdi.");
+    }
   };
 
   // API'dan maqolalarni yuklaymiz
@@ -31,7 +42,7 @@ function FavoritesPage({ favorites, setFavorites }) {
         setError("");
 
         const data = await Promise.all(
-          favorites.map((slug) => getArticle(slug))
+          favorites.map((slug) => getArticle(slug)),
         );
 
         setFavoriteArticles(data.map((item) => item.article));
@@ -73,9 +84,11 @@ function FavoritesPage({ favorites, setFavorites }) {
 
       {favoriteArticles.map((article) => (
         <article className="favorite-card" key={article.slug}>
-          <button onClick={() => removeFavorite(article.slug)}>
-            ♥ Remove from Favorites
-          </button>
+          {user && (
+            <button onClick={() => removeFavorite(article.slug)}>
+              ♥ Remove from Favorites
+            </button>
+          )}
           <h2>
             <Link to={`/articles/${article.slug}`}>{article.title}</Link>
           </h2>

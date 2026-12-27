@@ -1,7 +1,11 @@
 import "./ArticlesPage.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getArticles } from "../services/api";
+import {
+  getArticles,
+  favoriteArticle,
+  unfavoriteArticle,
+} from "../services/api";
 
 // App.jsx dan Favorites ma'lumotlarini qabul qilamiz
 function ArticlesPage({ favorites, setFavorites, user }) {
@@ -18,23 +22,45 @@ function ArticlesPage({ favorites, setFavorites, user }) {
 
   // Maqolalarni qidiruv bo'yicha filtrlash
   const filteredArticles = articles.filter((article) =>
-    article.title.toLowerCase().includes(searchTerm.toLowerCase())
+    article.title.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   // Maqolani Favorites ro'yxatiga qo'shish yoki o'chirish
-  const toggleFavorite = (slug) => {
-    // Agar foydalanuvchi login qilmagan bo'lsa
-    if (!user) {
-      return;
+  const toggleFavorite = async (slug) => {
+    if (!user) return;
+  
+    const token = localStorage.getItem("token");
+  
+    // Kerakli maqolani topamiz
+    const currentArticle = articles.find(
+      (article) => article.slug === slug
+    );
+  
+    if (!currentArticle) return;
+  
+    try {
+      // Serverdagi holatni tekshiramiz
+      const response = currentArticle.favorited
+        ? await unfavoriteArticle(slug, token)
+        : await favoriteArticle(slug, token);
+  
+      // Serverdan kelgan yangi maqola ma'lumotlarini saqlaymiz
+      setArticles((prevArticles) =>
+        prevArticles.map((article) =>
+          article.slug === slug ? response.article : article
+        )
+      );
+  
+      // Favorites ro'yxatini ham yangilaymiz
+      setFavorites((prevFavorites) =>
+        currentArticle.favorited
+          ? prevFavorites.filter((item) => item !== slug)
+          : [...prevFavorites, slug]
+      );
+    } catch (error) {
+      console.error("Like funksiyasida xatolik:", error);
+      alert("Like holatini o'zgartirishda xatolik yuz berdi.");
     }
-
-    setFavorites((prevFavorites) => {
-      if (prevFavorites.includes(slug)) {
-        return prevFavorites.filter((item) => item !== slug);
-      }
-
-      return [...prevFavorites, slug];
-    });
   };
 
   useEffect(() => {
@@ -44,7 +70,9 @@ function ArticlesPage({ favorites, setFavorites, user }) {
         setError("");
 
         // Serverdan 10 ta maqola olamiz
-        const data = await getArticles(limit, (currentPage - 1) * limit);
+        const token = localStorage.getItem("token");
+
+        const data = await getArticles(limit, (currentPage - 1) * limit, token);
 
         setArticles(data.articles);
         setArticlesCount(data.articlesCount);
@@ -112,7 +140,7 @@ function ArticlesPage({ favorites, setFavorites, user }) {
                     !user ? "Please sign in to like articles" : "Like article"
                   }
                 >
-                  {favorites.includes(article.slug) ? "♥" : "♡"}
+                  {article.favorited ? "♥" : "♡"}
                   <span>{article.favoritesCount}</span>
                 </button>
               </div>
