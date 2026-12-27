@@ -1,9 +1,10 @@
 import "./SignInPage.css";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { loginUser } from "../services/api";
 
 function SignInPage({ setUser }) {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -20,6 +21,7 @@ function SignInPage({ setUser }) {
 
       setUser(response.user);
       localStorage.setItem("token", response.user.token);
+      navigate("/");
     } catch (error) {
       const serverErrors = error.errors || {};
 

@@ -20,6 +20,12 @@ function FavoritesPage({ favorites, setFavorites }) {
   // API'dan maqolalarni yuklaymiz
   useEffect(() => {
     async function fetchFavoriteArticles() {
+      if (favorites.length === 0) {
+        setFavoriteArticles([]);
+        setError("");
+        setLoading(false);
+        return;
+      }
       try {
         setLoading(true);
         setError("");
@@ -35,13 +41,6 @@ function FavoritesPage({ favorites, setFavorites }) {
       } finally {
         setLoading(false);
       }
-    }
-
-    if (favorites.length === 0) {
-      setFavoriteArticles([]);
-      setError("");
-      setLoading(false);
-      return;
     }
 
     fetchFavoriteArticles();

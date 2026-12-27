@@ -8,7 +8,7 @@ function ProfilePage({ user }) {
   const [articles, setArticles] = useState([]);
 
   // Yuklanish holati
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!!user?.username);
 
   // Xatolik holati
   const [error, setError] = useState("");
@@ -16,7 +16,6 @@ function ProfilePage({ user }) {
   // Foydalanuvchi maqolalarini yuklash
   useEffect(() => {
     if (!user?.username) {
-      setLoading(false);
       return;
     }
 

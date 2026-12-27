@@ -27,9 +27,12 @@ function CreateArticlePage() {
 
       const response = await createArticle(articleData, token);
 
+      console.log("Yangi maqola:", response);
+
       navigate(`/articles/${response.article.slug}`);
     } catch (error) {
       console.log("Maqola yaratishda xatolik:", error);
+      console.log("Serverdan kelgan xabar:", error.errors);
     }
   };
 

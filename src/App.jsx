@@ -24,7 +24,9 @@ function App() {
   // Login qilingan foydalanuvchini saqlaymiz
   const [user, setUser] = useState(null);
 
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(
+    () => Boolean(localStorage.getItem("token"))
+  );
 
   // Favorites o'zgarganda localStorage'ga saqlaymiz
   useEffect(() => {
@@ -47,8 +49,6 @@ function App() {
         .finally(() => {
           setAuthLoading(false);
         });
-    } else {
-      setAuthLoading(false);
     }
   }, []);
 
@@ -56,17 +56,26 @@ function App() {
     <>
       <Navbar favorites={favorites} user={user} setUser={setUser} />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/"
+          element={
+            <HomePage favorites={favorites} setFavorites={setFavorites}  user={user} />
+          }
+        />
         <Route
           path="/articles"
           element={
-            <ArticlesPage favorites={favorites} setFavorites={setFavorites} />
+            <ArticlesPage favorites={favorites} setFavorites={setFavorites} user={user} />
           }
         />
         <Route
           path="/articles/:slug"
           element={
-            <ArticlePage favorites={favorites} setFavorites={setFavorites} user={user} />
+            <ArticlePage
+              favorites={favorites}
+              setFavorites={setFavorites}
+              user={user}
+            />
           }
         />
         <Route
@@ -81,7 +90,7 @@ function App() {
           path="/settings"
           element={
             <ProtectedRoute user={user} authLoading={authLoading}>
-             <SettingsPage user={user} setUser={setUser} />
+              <SettingsPage user={user} setUser={setUser} />
             </ProtectedRoute>
           }
         />

@@ -29,16 +29,29 @@ function SignUpPage({ setUser }) {
       navigate("/profile");
     } catch (error) {
       console.log("Server xatosi:", error);
-      console.log("Serverdan kelgan xabar:", error.errors);
 
-      Object.entries(error.errors || {}).forEach(([field, messages]) => {
-        if (["email", "username"].includes(field)) {
+      const serverErrors = error.errors || {};
+
+      Object.entries(serverErrors).forEach(([field, messages]) => {
+        if (field === "username" || field === "email") {
           setError(field, {
+            type: "server",
+            message: messages.join(", "),
+          });
+        } else {
+          setError("root.server", {
             type: "server",
             message: messages.join(", "),
           });
         }
       });
+
+      if (Object.keys(serverErrors).length === 0) {
+        setError("root.server", {
+          type: "server",
+          message: "Ro'yxatdan o'tishda xatolik yuz berdi.",
+        });
+      }
     }
   };
 
@@ -78,6 +91,7 @@ function SignUpPage({ setUser }) {
         })}
       />
       {errors.email && <p>{errors.email.message}</p>}
+      {errors.root?.server && <p>{errors.root.server.message}</p>}
 
       {/* Password */}
       <div className="password-wrapper">
