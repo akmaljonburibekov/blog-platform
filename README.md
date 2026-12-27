@@ -1,16 +1,103 @@
-# React + Vite
+# BlogSpace — React Blog Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive blog platform built with React and Vite. Users can create, read, edit, delete, and favorite articles.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Visit BlogSpace](https://blog-platform-teal-seven.vercel.app/)
 
-## React Compiler
+## 📂 GitHub Repository
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[View Source Code](https://github.com/akmaljonburibekov/blog-platform)
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- User registration and login
+- User authentication and logout
+- Browse and read articles
+- Create new articles
+- Edit and delete articles
+- Like and unlike articles
+- Save favorite articles
+- View favorite articles
+- Add and delete comments
+- User profile and settings
+- Protected routes for authenticated users
+- Responsive user interface
+- Form validation
+
+## 🛠️ Technologies Used
+
+- React
+- Vite
+- JavaScript (ES6+)
+- React Router DOM
+- React Hook Form
+- React Markdown
+- CSS
+- REST API
+- LocalStorage
+- ESLint
+- Prettier
+- Husky
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/akmaljonburibekov/blog-platform.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd blog-platform
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 📋 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview production build |
+
+## 🔗 API
+
+This project uses the RealWorld API:
+
+https://realworld.habsida.net/api
+
+## 🚀 Deployment
+
+The application is deployed on Vercel:
+
+https://blog-platform-teal-seven.vercel.app/
+
+## 👨‍💻 Author
+
+**Akmaljon Buribekov**
+
+GitHub: [@akmaljonburibekov](https://github.com/akmaljonburibekov)
+
+---
+
+Built with ❤️ using React and Vite.
